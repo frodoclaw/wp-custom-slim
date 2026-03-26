@@ -1,0 +1,10 @@
+:80 {
+    root * /var/www/html
+    encode zstd gzip
+
+    php_fastcgi wordpress:9000 {
+        env SCRIPT_FILENAME /var/www/html{path}
+    }
+
+    file_server
+}
